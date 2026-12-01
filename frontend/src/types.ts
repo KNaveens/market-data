@@ -1,9 +1,17 @@
-export type BriefData = {
+export type Quote = {
+  symbol: string;
+  open: number;
+  high: number;
+  low: number;
+  price: number;
+  volume: number;
   date: string;
-  summary: string;
+  previousClose: number;
+  change: number;
+  changePercent: number;
 };
 
 export type BriefState =
   | { status: "loading" }
   | { status: "error"; error: Error }
-  | { status: "success"; data: BriefData };
+  | { status: "success"; data: Quote };

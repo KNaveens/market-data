@@ -1,25 +1,28 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import App from "./App";
+import { sampleQuote } from "./test/sampleQuote";
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
 describe("App", () => {
-  test("shows loading, then the brief", async () => {
+  test("shows loading, then the quote", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({ date: "2026-11-16", summary: "Hello, markets!" }),
+        json: async () => sampleQuote,
       }),
     );
 
     render(<App />);
 
     expect(screen.getByText("Loading...")).toBeInTheDocument();
-    expect(await screen.findByText("Hello, markets!")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "IBM" }),
+    ).toBeInTheDocument();
   });
 
   test("shows an error when the API returns a 500", async () => {

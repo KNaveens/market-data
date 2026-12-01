@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import { BriefView } from "./BriefView";
+import { sampleQuote } from "../test/sampleQuote";
 
 describe("BriefView", () => {
   test("shows a loading message", () => {
@@ -17,16 +18,9 @@ describe("BriefView", () => {
     );
   });
 
-  test("shows the brief on success", () => {
-    render(
-      <BriefView
-        state={{
-          status: "success",
-          data: { date: "2026-11-16", summary: "Hello, markets!" },
-        }}
-      />,
-    );
+  test("shows the quote on success", () => {
+    render(<BriefView state={{ status: "success", data: sampleQuote }} />);
 
-    expect(screen.getByText("Hello, markets!")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "IBM" })).toBeInTheDocument();
   });
 });

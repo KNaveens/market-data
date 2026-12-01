@@ -8,6 +8,6 @@ export function BriefView({ state }: { state: BriefState }) {
     case "error":
       return <p role="alert">Couldn't load the brief.</p>;
     case "success":
-      return <Brief date={state.data.date} summary={state.data.summary} />;
+      return <Brief quote={state.data} />;
   }
 }
