@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { getBrief } from "./briefService";
+import { sampleQuote } from "../test/sampleQuote";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -7,7 +8,7 @@ afterEach(() => {
 
 describe("getBrief", () => {
   test("returns parsed JSON on success", async () => {
-    const body = { date: "2026-11-16", summary: "Hi" };
+    const body = sampleQuote;
     const fetchMock = vi
       .fn()
       .mockResolvedValue({ ok: true, json: async () => body });

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { getBrief } from "../service/briefService";
-import type { BriefData, BriefState } from "../types";
+import type { Quote, BriefState } from "../types";
 
 export function useBrief(
-  load: () => Promise<BriefData> = getBrief,
+  load: () => Promise<Quote> = getBrief,
 ): BriefState {
   const [state, setState] = useState<BriefState>({ status: "loading" });
 
